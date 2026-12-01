@@ -1,6 +1,20 @@
 (function () {
   var root = document.documentElement;
   /* アイコン（Remix Icon のスプライトを参照する SVG） */
+  /* 一覧の中だけをスクロールして行を見せる（scrollIntoView はページ全体も動かしてしまうため使わない） */
+  function keepInView(el) {
+    var c = el.parentElement;
+    while (c && c !== document.body) {
+      var ov = getComputedStyle(c).overflowY;
+      if ((ov === "auto" || ov === "scroll") && c.scrollHeight > c.clientHeight) break;
+      c = c.parentElement;
+    }
+    if (!c || c === document.body) return;
+    var cr = c.getBoundingClientRect(), er = el.getBoundingClientRect();
+    var head = c.querySelector("thead"), top = cr.top + (head && c.contains(head) ? head.getBoundingClientRect().height : 0);
+    if (er.top < top) c.scrollTop -= top - er.top;
+    else if (er.bottom > cr.bottom) c.scrollTop += er.bottom - cr.bottom;
+  }
   function ic(name, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#ri-' + name + '"></use></svg>'; }
 
 
@@ -725,7 +739,7 @@
       var total = CUSTOMERS.filter(function (c) { return showStopped || c[5]; }).length;
       el.querySelector(".status").textContent = (kanaLabel() ? "読み: " + kanaLabel() + " ・ " : "") + total + " 件中 " + rows.length + " 件" + (rows[sel] ? " ・ " + rows[sel][1] + " を選択中" : "");
       el.querySelector("[data-done]").disabled = !rows.length;
-      var act = tbody.querySelector('tr[aria-selected="true"]'); if (act) act.scrollIntoView({ block: "nearest" });
+      var act = tbody.querySelector('tr[aria-selected="true"]'); if (act) keepInView(act);
     }
     function done() { if (rows[sel] && o.onDone) o.onDone(rows[sel]); }
     function setKana(b) {
@@ -949,7 +963,7 @@
           o.columns.map(function (c) { var v = c.get(r); var html = c.hl ? hl(String(v), q) : c.fmt ? c.fmt(r) : v; return '<span class="' + (c.cls || "") + (c.num ? " num" : "") + '" title="' + String(v).replace(/"/g, "") + '">' + html + "</span>"; }).join("") + "</div>";
       }).join("") : '<div class="mc-empty"><span>「' + q + '」に一致する' + o.label + 'はありません</span><span class="sample-tag">F4 で詳しく検索できます</span></div>';
       box.querySelector(".count").textContent = shown.length + " / " + o.rows.length + " 件";
-      if (shown.length) { input.setAttribute("aria-activedescendant", uid + "-" + act); var a = list.querySelector('[aria-selected="true"]'); if (a) a.scrollIntoView({ block: "nearest" }); }
+      if (shown.length) { input.setAttribute("aria-activedescendant", uid + "-" + act); var a = list.querySelector('[aria-selected="true"]'); if (a) keepInView(a); }
       else input.removeAttribute("aria-activedescendant");
     }
     function open(all) { if (all) typed = false; panel.hidden = false; input.setAttribute("aria-expanded", "true"); render(); }

@@ -1,0 +1,192 @@
+/* 業務UI デザインシステム v1.0 — トークン
+   ライト（既定）・ダーク（OS に従う／data-theme="dark"）・高密度（data-density="compact"）。
+   製品ではこのファイルを読み込み、色・寸法の値を直接書かない。名前は変えず、値だけを変える。 */
+
+/* ===== 1. プロダクトトークン（共通: 意味・寸法） ===== */
+:root {
+  color-scheme: light;
+  /* システム書体。対象は Windows + Chrome 系。Yu Gothic UI の太さは 400 / 600 / 700 を使う（500 は無い） */
+  --font-sans: "Yu Gothic UI", "Meiryo UI", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "BIZ UDGothic", monospace;
+
+  --fs-caption: 11px;  /* 注記・単位 */
+  --fs-label: 12px;    /* 項目ラベル・表見出し */
+  --fs-table: 13px;    /* 表の本文 */
+  --fs-body: 14px;     /* 本文・入力 */
+  --fs-h3: 16px;       /* カード見出し */
+  --fs-h2: 18px;       /* セクション見出し */
+  --fs-h1: 22px;       /* 画面名 */
+  --fs-kpi: 26px;      /* KPI の数値 */
+  --lh-tight: 1.3;
+  --lh-body: 1.6;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+
+  --h-control-sm: 28px; --h-control: 32px; --h-control-lg: 40px; --h-touch: 44px;
+  /* ボタン: 小は入力欄と同じ高さ（ツールバーで並べてそろう）、標準・大は一段大きく */
+  --h-button-sm: 32px; --h-button: 36px; --h-button-lg: 44px;
+  /* 入力項目: ラベル行・メッセージ行の高さを固定し、まとまりの中で高さをそろえる */
+  --field-label-h: 20px; --field-msg-h: 18px;
+  --h-row: 36px;          /* 表の行（標準） */
+  --w-sidebar: 232px; --w-sidebar-collapsed: 56px;
+  --motion: 140ms ease-out;
+
+  /* 状態色（意味は固定し、色だけに頼らずラベルを併記する） */
+  --status-success: #23784a;  --status-success-soft: #e3f2e9;
+  --status-warning: #a85a00;  --status-warning-soft: #fcefd9;
+  --status-danger:  #c0303b;  --status-danger-soft:  #fbe6e7;
+  --status-info:    #2860a8;  --status-info-soft:    #e5edf8;
+  --status-neutral: #5d6773;  --status-neutral-soft: #eceff2;
+}
+
+/* ===== 2. 配色: ネイビー ===== */
+:root {
+  --icon-sm: 16px; --icon: 20px; --icon-lg: 24px;
+  --color-canvas: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef1f5;
+  --color-border: #dce2ea;
+  --color-border-strong: #c3ccd8;
+  --color-text: #18222f;
+  --color-text-muted: #556274;
+  --color-text-subtle: #7d8897;
+  --color-text-inverse: #ffffff;
+  --color-primary: #1d4f91;
+  --color-primary-hover: #163e73;
+  --color-primary-soft: #e4ecf7;
+  --color-nav-bg: #1f3a5f;          /* 項目の文字 10.2:1 */
+  --color-nav-text: #eef2f8;
+  --color-nav-text-active: #ffffff; /* 現在地 7.5:1 */
+  --color-nav-active-bg: #30558a;
+  --color-nav-group: #b3c1d4;       /* グループ名 6.3:1 */
+  --color-nav-indicator: #8fb8f5;   /* 濃い地の上の現在地の帯 */
+  --color-focus: #2f7de1;
+  --color-row-hover: #f5f8fc;
+  --color-row-selected: #e9f0fa;
+  --color-primary-text: #1d4f91;    /* 文字・リンク・アイコンに使う主の色（ダークでは塗りより明るい） */
+  --color-indicator: #1d4f91;       /* 選択中の左の帯 */
+  --color-star: #c98a00;            /* よく使う帳票の ★ */
+  --series-1: #1d4f91;              /* グラフ: 売上 */
+  --series-2: #8e6bbf;              /* グラフ: 仕入 */
+  --target: #556274;                /* グラフ: 目標線 */
+  --sk-hi: #f7f9fb;                 /* 読み込み中の仮の行の光 */
+  --color-on-status: #ffffff;       /* 状態色の面に載せる文字（件数バッジなど） */
+  --select-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%235d6773%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+  --select-arrow-dis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23a9b3bf%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+  --radius-control: 6px;
+  --radius-surface: 8px;
+  --radius-badge: 4px;
+  --shadow-surface: 0 1px 2px rgb(19 35 59 / 0.06), 0 0 0 1px rgb(19 35 59 / 0.04);
+  --shadow-overlay: 0 12px 32px rgb(19 35 59 / 0.18);
+  --shadow-modal: 0 24px 64px rgb(19 35 59 / 0.28);
+  --color-backdrop: rgb(19 35 59 / 0.48);
+  --radius-modal: 12px;
+  --modal-w-calendar: 360px;  /* 単日のカレンダー */
+  --modal-w-range: 560px;     /* 期間（よく使う期間＋カレンダー） */
+  --modal-w-picker: 720px;    /* 得意先・商品などの検索（五十音表が入る幅） */
+  --modal-h-picker: 620px;    /* 検索結果の件数で高さを変えない */
+  --modal-w-form: 720px;      /* 入力フォーム */
+  --cal-cell: 40px;
+  --toast-w: 400px;           /* トーストの幅は状態・文の長さにかかわらず固定 */
+  --scroll-size: 10px;        /* スクロールバーの太さ（つまみは左右 2px の余白込み） */
+  --scroll-thumb: #c3ccd8;
+  --scroll-thumb-hover: #8a96a6;
+}
+
+/* ===== 2b. ダークモード
+   OS の設定に従う（自動）か、右上の切り替えで固定する。値はすべてコントラストを計算して決めた ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-canvas: #0e1520;
+    --color-surface: #162030;
+    --color-surface-sunken: #1c2738;
+    --color-border: #2a384b;
+    --color-border-strong: #3b4b62;
+    --color-text: #e6ebf2;            /* 地の面に対して 13.7:1 */
+    --color-text-muted: #a8b4c4;      /* 7.8:1 */
+    --color-text-subtle: #8592a4;     /* 5.2:1 */
+    --color-text-inverse: #ffffff;
+    --color-primary: #2f6fc4;         /* 塗り。白文字 5.0:1 */
+    --color-primary-hover: #3a7bd2;
+    --color-primary-soft: #1c3556;
+    --color-primary-text: #7fb2f2;    /* 文字・リンク 7.4:1 */
+    --color-indicator: #7fb2f2;
+    --color-nav-bg: #111a27;
+    --color-nav-text: #d3dcea;        /* 12.7:1 */
+    --color-nav-text-active: #ffffff;
+    --color-nav-active-bg: #233652;
+    --color-nav-group: #8a99ad;       /* 6.0:1 */
+    --color-nav-indicator: #7fb2f2;
+    --color-focus: #7fb2f2;
+    --color-row-hover: #1a2535;
+    --color-row-selected: #1e3150;
+    --color-star: #e8b23a;
+    --series-1: #2e6bca;              /* 検証済み（地 #162030）: CVD ΔE 11.5・通常 17.9 */
+    --series-2: #a585ea;
+    --target: #8a97a8;
+    --sk-hi: #243246;
+    --color-on-status: #111a27;
+    --select-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23a8b4c4%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+    --select-arrow-dis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%2355657a%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+    --status-success: #5cc995;  --status-success-soft: #133427;
+    --status-warning: #f2a654;  --status-warning-soft: #3a2913;
+    --status-danger:  #f5858b;  --status-danger-soft:  #3e1d23;
+    --status-info:    #7fb2f2;  --status-info-soft:    #172f4e;
+    --status-neutral: #a9b4c1;  --status-neutral-soft: #253142;
+    --shadow-surface: 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.55);
+    --shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 64px rgb(0 0 0 / 0.6);
+    --color-backdrop: rgb(4 8 14 / 0.66);
+    --scroll-thumb: #3b4b62;
+    --scroll-thumb-hover: #5a6d86;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-canvas: #0e1520;
+  --color-surface: #162030;
+  --color-surface-sunken: #1c2738;
+  --color-border: #2a384b;
+  --color-border-strong: #3b4b62;
+  --color-text: #e6ebf2;            /* 地の面に対して 13.7:1 */
+  --color-text-muted: #a8b4c4;      /* 7.8:1 */
+  --color-text-subtle: #8592a4;     /* 5.2:1 */
+  --color-text-inverse: #ffffff;
+  --color-primary: #2f6fc4;         /* 塗り。白文字 5.0:1 */
+  --color-primary-hover: #3a7bd2;
+  --color-primary-soft: #1c3556;
+  --color-primary-text: #7fb2f2;    /* 文字・リンク 7.4:1 */
+  --color-indicator: #7fb2f2;
+  --color-nav-bg: #111a27;
+  --color-nav-text: #d3dcea;        /* 12.7:1 */
+  --color-nav-text-active: #ffffff;
+  --color-nav-active-bg: #233652;
+  --color-nav-group: #8a99ad;       /* 6.0:1 */
+  --color-nav-indicator: #7fb2f2;
+  --color-focus: #7fb2f2;
+  --color-row-hover: #1a2535;
+  --color-row-selected: #1e3150;
+  --color-star: #e8b23a;
+  --series-1: #2e6bca;              /* 検証済み（地 #162030）: CVD ΔE 11.5・通常 17.9 */
+  --series-2: #a585ea;
+  --target: #8a97a8;
+  --sk-hi: #243246;
+  --color-on-status: #111a27;
+  --select-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23a8b4c4%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+  --select-arrow-dis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%2355657a%22%20d%3D%22M11.9999%2013.1714L16.9497%208.22168L18.3639%209.63589L11.9999%2015.9999L5.63599%209.63589L7.0502%208.22168L11.9999%2013.1714Z%22/%3E%3C/svg%3E");
+  --status-success: #5cc995;  --status-success-soft: #133427;
+  --status-warning: #f2a654;  --status-warning-soft: #3a2913;
+  --status-danger:  #f5858b;  --status-danger-soft:  #3e1d23;
+  --status-info:    #7fb2f2;  --status-info-soft:    #172f4e;
+  --status-neutral: #a9b4c1;  --status-neutral-soft: #253142;
+  --shadow-surface: 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.55);
+  --shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 64px rgb(0 0 0 / 0.6);
+  --color-backdrop: rgb(4 8 14 / 0.66);
+  --scroll-thumb: #3b4b62;
+  --scroll-thumb-hover: #5a6d86;
+  color-scheme: dark;
+}
+
+:root[data-density="compact"] { --h-row: 30px; --h-control: 28px; --h-button-sm: 28px; --h-button: 32px; --h-button-lg: 40px; }
